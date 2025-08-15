@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix Landing Page – HTML & CSS Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000000;
+      --text:#f5f5f5;
+      --muted:#b0b0b0;
+      --brand:#e50914;
+      --card:#111111;
+      --card-2:#0b0b0b;
+      --max:1100px;
+      --radius:1.25rem;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Header */
+    .header{
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,.4) 40%, rgba(0,0,0,0));
+      backdrop-filter:saturate(140%) blur(6px);
+    }
+    .nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem}
+    .logo{font-weight:900;letter-spacing:.5px;color:var(--brand);font-size:1.6rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;padding:.65rem 1rem;border:1px solid transparent;font-weight:600}
+    .btn.primary{background:var(--brand);color:white;box-shadow:var(--shadow)}
+    .btn.ghost{border-color:#333;background:#0f0f0f;color:#fff}
+
+    /* Hero */
+    .hero{
+      position:relative;min-height:72vh;display:grid;place-items:center;text-align:center;overflow:hidden
+    }
+    .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(229,9,20,.35), transparent 70%),
+      radial-gradient(800px 400px at 0% 0%, rgba(229,9,20,.2), transparent 65%),
+      linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.85)),
+      url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?q=80&w=2060&auto=format&fit=crop');
+      background-size:cover;filter:saturate(105%) contrast(105%);z-index:-1;background-position:center
+    }
+    .hero-inner{max-width:var(--max);padding:6rem 1.25rem 3rem}
+    .hero h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;margin:0 0 .75rem;font-weight:900}
+    .hero p{color:var(--muted);font-size:clamp(1rem,2.5vw,1.25rem);margin:0 auto 1.5rem;max-width:48ch}
+
+    .signup{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+    .signup input[type=email]{
+      width:min(440px,80vw);padding:1rem 1rem;border-radius:.75rem;border:1px solid #333;background:#0b0b0b;color:#fff;font-size:1rem
+    }
+    .signup .btn{padding:1rem 1.25rem;font-size:1rem}
+
+    /* Feature Sections */
+    .section{border-top:1px solid #202020;background:linear-gradient(180deg, #000000, #050505)}
+    .container{max-width:var(--max);margin:0 auto;padding:3rem 1.25rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+    .container.swap{grid-template-columns:1fr 1.1fr}
+    .card{background:var(--card);border:1px solid #1b1b1b;border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+    .kicker{display:inline-block;color:#ffccd0;background:rgba(229,9,20,.12);border:1px solid rgba(229,9,20,.25);padding:.25rem .6rem;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.3px;margin-bottom:.6rem}
+    .section h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.25rem 0 .5rem;line-height:1.15}
+    .section p{color:var(--muted);margin:0 0 .75rem}
+
+    .mock{border-radius:var(--radius);overflow:hidden;border:1px solid #1b1b1b;background:var(--card-2)}
+    .mock .bar{display:flex;gap:.4rem;padding:.6rem;background:#0e0e0e;border-bottom:1px solid #1b1b1b}
+    .dot{width:.65rem;height:.65rem;border-radius:50%;background:#2a2a2a}
+    .screen{aspect-ratio:16/10;background:url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?q=80&w=1887&auto=format&fit=crop') center/cover}
+
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+
+    /* FAQ */
+    .faq{max-width:var(--max);margin:0 auto;padding:3rem 1.25rem}
+    .faq h3{font-size:clamp(1.4rem,2.5vw,2rem);margin:0 0 1rem}
+    details{background:#0c0c0c;border:1px solid #1b1b1b;border-radius:.75rem;margin:.75rem 0}
+    summary{cursor:pointer;padding:1rem 1.2rem;font-weight:700}
+    details[open] summary{border-bottom:1px solid #1b1b1b}
+    details .content{padding:1rem 1.2rem;color:var(--muted)}
+
+    /* Footer */
+    .footer{border-top:1px solid #202020;background:#000;padding:2.5rem 1.25rem 4rem;color:#9b9b9b}
+    .footer-inner{max-width:var(--max);margin:0 auto}
+    .links{display:grid;grid-template-columns:repeat(4, minmax(120px,1fr));gap:1rem;margin-top:1rem}
+    .links a{padding:.4rem 0;color:#bdbdbd}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .container,.container.swap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">NETFLIX</div>
+      <div class="actions">
+        <a class="btn ghost" href="#">English ▾</a>
+        <a class="btn primary" href="#">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Unlimited movies, TV shows and more.</h1>
+      <p>Watch anywhere. Cancel anytime. Ready to watch? Enter your email to create or restart your membership.</p>
+      <form class="signup" onsubmit="return false">
+        <input type="email" placeholder="Email address" required>
+        <button class="btn primary" type="submit">Get Started →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Feature 1 -->
+  <section class="section">
+    <div class="container">
+      <div>
+        <span class="kicker">Enjoy on your TV</span>
+        <h2>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu‑ray players and more.</h2>
+        <p>Our clone layout demonstrates a responsive two‑column section with a content card and a media mockup.</p>
+        <div class="grid-2">
+          <div class="card">No JavaScript required—pure HTML & CSS only.</div>
+          <div class="card">Clean, modern design with accessible contrasts.</div>
+        </div>
+      </div>
+      <div>
+        <div class="mock">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 2 (swap) -->
+  <section class="section">
+    <div class="container swap">
+      <div>
+        <div class="mock">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen" style="background-image:url('https://images.unsplash.com/photo-1521649415036-59ab44e1e1b2?q=80&w=1974&auto=format&fit=crop')"></div>
+        </div>
+      </div>
+      <div>
+        <span class="kicker">Download your shows</span>
+        <h2>Save your favourites easily and always have something to watch.</h2>
+        <p>This section reverses the grid to mimic the real page’s alternating rhythm.</p>
+        <div class="card">Use this as a starter and swap images/content for your project.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 3 -->
+  <section class="section">
+    <div class="container">
+      <div>
+        <span class="kicker">Watch everywhere</span>
+        <h2>Stream on your phone, tablet, laptop, and TV.</h2>
+        <p>The layout scales nicely from mobile to desktop with fluid type and a max‑width container.</p>
+      </div>
+      <div>
+        <div class="mock">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen" style="background-image:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1974&auto=format&fit=crop')"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h3>Frequently Asked Questions</h3>
+    <details>
+      <summary>What is this?</summary>
+      <div class="content">A simple Netflix‑style landing page clone using only HTML and CSS for learning/demo purposes.</div>
+    </details>
+    <details>
+      <summary>Can I use this commercially?</summary>
+      <div class="content">This is intended as an educational clone. Replace branding, copy, and assets before any real‑world use.</div>
+    </details>
+    <details>
+      <summary>How do I customize it?</summary>
+      <div class="content">Edit text, swap the background images, and tweak colors in <code>:root</code> variables at the top of the stylesheet.</div>
+    </details>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Questions? Call 000-800-919-1694</div>
+      <div class="links">
+        <a href="#">FAQ</a>
+        <a href="#">Help Centre</a>
+        <a href="#">Account</a>
+        <a href="#">Media Centre</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Jobs</a>
+        <a href="#">Ways to Watch</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
